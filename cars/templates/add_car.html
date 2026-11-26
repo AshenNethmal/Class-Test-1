@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Car</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0b0b0d 0%, #171214 60%, #1f0a0e 100%);
+            color: #f4f1ea;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .form-card {
+            width: 100%;
+            max-width: 560px;
+            background: rgba(24, 24, 28, 0.95);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-top: 4px solid #e11d38;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+        }
+        h1 {
+            color: #f5c542;
+            font-size: 1.75rem;
+            margin-bottom: 22px;
+        }
+        form p {
+            margin-bottom: 16px;
+        }
+        form label {
+            display: block;
+            margin-bottom: 6px;
+            color: #f5c542;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        form input[type="text"],
+        form input[type="number"],
+        form textarea,
+        form select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background-color: #111115;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+        form input:focus,
+        form textarea:focus,
+        form select:focus {
+            outline: none;
+            border-color: #f5c542;
+            box-shadow: 0 0 0 2px rgba(245, 197, 66, 0.2);
+        }
+        form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+        form input[type="checkbox"] {
+            transform: scale(1.2);
+            accent-color: #e11d38;
+            margin-right: 8px;
+        }
+        .btn-submit {
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px 18px;
+            border: 1px solid rgba(245, 197, 66, 0.6);
+            border-radius: 8px;
+            background: linear-gradient(135deg, #d4142a, #8f0818);
+            color: #fff8e7;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #f5c542;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .errorlist {
+            list-style: none;
+            color: #ff6b7d;
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h1>Add New Car</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn-submit" type="submit">Save Car</button>
+        </form>
+
+        <a class="back-link" href="{% url 'home' %}">&larr; Back to Home</a>
+    </div>
+</body>
+</html>

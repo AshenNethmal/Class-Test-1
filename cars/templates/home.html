@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Dealership</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0b0b0d 0%, #171214 60%, #1f0a0e 100%);
+            color: #f4f1ea;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+        }
+        h1 {
+            font-size: 2rem;
+            color: #f5c542;
+            letter-spacing: 0.5px;
+        }
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+        .logout-form {
+            display: inline-block;
+            margin: 0;
+        }
+        .btn-add,
+        .btn-admin,
+        .btn-logout {
+            display: inline-block;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .btn-add {
+            padding: 11px 18px;
+            background: linear-gradient(135deg, #d4142a, #8f0818);
+            color: #fff8e7;
+            border: 1px solid rgba(245, 197, 66, 0.55);
+        }
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 20, 42, 0.35);
+            filter: brightness(1.08);
+        }
+        .btn-admin {
+            padding: 11px 18px;
+            background: rgba(24, 24, 28, 0.92);
+            color: #f5c542;
+            border: 1px solid rgba(245, 197, 66, 0.55);
+        }
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(245, 197, 66, 0.2);
+            background: rgba(42, 36, 20, 0.95);
+        }
+        .btn-logout {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            background: rgba(35, 16, 20, 0.9);
+            color: #ff9aa6;
+            border: 1px solid rgba(255, 107, 125, 0.4);
+        }
+        .btn-logout:hover {
+            transform: translateY(-1px);
+            background: rgba(90, 20, 30, 0.9);
+            color: #ffffff;
+        }
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+        }
+        .car-card {
+            background: rgba(24, 24, 28, 0.92);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-top: 3px solid #e11d38;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .car-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 197, 66, 0.65);
+        }
+        .car-card h2 {
+            color: #ffd15c;
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+        }
+        .car-card p {
+            margin-bottom: 8px;
+            line-height: 1.5;
+            color: #e6e2d8;
+        }
+        .car-card strong {
+            color: #f5c542;
+        }
+        .price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ff4d64 !important;
+        }
+        .desc {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #c8c3b8 !important;
+            font-size: 0.95rem;
+        }
+        .empty-box {
+            background: rgba(24, 24, 28, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            color: #d6d1c4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Available Cars</h1>
+            <div class="header-actions">
+                <a class="btn-add" href="{% url 'add_car' %}">+ Add New Car</a>
+                <a class="btn-admin" href="/admin/">Admin Login</a>
+                <form class="logout-form" method="POST" action="{% url 'admin:logout' %}">
+                    {% csrf_token %}
+                    <button class="btn-logout" type="submit">Logout</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="car-grid">
+            {% for car in cars %}
+                <div class="car-card">
+                    <h2>{{ car.name }}</h2>
+                    <p><strong>Brand:</strong> {{ car.brand }}</p>
+                    <p><strong>Year:</strong> {{ car.year }}</p>
+                    <p class="price"><strong>Price:</strong> {{ car.price }}</p>
+                    <p><strong>Fuel Type:</strong> {{ car.fuel_type }}</p>
+                    <p class="desc">{{ car.description }}</p>
+                </div>
+            {% empty %}
+                <div class="empty-box">
+                    <p>No cars available.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
